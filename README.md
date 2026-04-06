@@ -11,7 +11,7 @@ Works with Excel (.xlsm), Word (.docm), and PowerPoint (.pptm) on macOS and Wind
 | `vba_list` | List all VBA modules and their procedures in an Office file |
 | `vba_read` | Extract VBA source code to .bas/.cls text files on disk |
 | `vba_write` | Write .bas/.cls files back into an Office file (creates VBA project if none exists) |
-| `vba_run` | Run a macro in an open Office document (macOS only, requires the app to be running) |
+| `vba_run` | Run a macro in an open Office document (macOS and Windows, requires the app to be running) |
 
 ### Supported File Types
 
@@ -168,7 +168,7 @@ The server manipulates VBA projects inside Office files without needing Office i
 ### Limitations
 
 - **Access (.accdb/.mdb)**: Not supported. Access stores VBA in a Jet/ACE database format, not a ZIP archive.
-- **`vba_run`**: macOS only. Requires the Office application to be running with the file open. Uses AppleScript.
+- **`vba_run`**: macOS and Windows only. Requires the Office application to be running with the file open. Uses AppleScript on macOS, COM automation on Windows.
 - **Adding modules**: When writing to a file with no existing VBA, the server creates a project from a template. Module names from the template (ThisWorkbook, Sheet1, etc.) are preserved alongside your code.
 - **Digital signatures**: Modifying VBA invalidates any existing code signatures.
 

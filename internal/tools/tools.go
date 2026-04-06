@@ -349,7 +349,7 @@ func HandleVBARun(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolRe
 		return errorResult("%v", err), nil
 	}
 
-	output, err := runMacroAppleScript(app, path, macro)
+	output, err := runMacro(app, path, macro)
 	if err != nil {
 		return errorResult("Error running macro %q in %s: %v", macro, app, err), nil
 	}

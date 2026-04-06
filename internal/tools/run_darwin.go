@@ -9,9 +9,9 @@ import (
 	"strings"
 )
 
-// runMacroAppleScript executes a VBA macro via osascript, dispatching to the
+// runMacro executes a VBA macro via AppleScript on macOS, dispatching to the
 // correct Office application based on the officeApp parameter.
-func runMacroAppleScript(app officeApp, filePath string, macroName string) (string, error) {
+func runMacro(app officeApp, filePath string, macroName string) (string, error) {
 	absPath, err := filepath.Abs(filePath)
 	if err != nil {
 		return "", fmt.Errorf("resolving path: %w", err)
@@ -25,16 +25,12 @@ func runMacroAppleScript(app officeApp, filePath string, macroName string) (stri
 end tell`, macroName)
 
 	case appWord:
-		// Word's AppleScript uses 'do Visual Basic' or 'run VB macro'
-		// The Application.Run approach works across versions
 		script = fmt.Sprintf(`tell application "Microsoft Word"
 	do Visual Basic "Application.Run \"%s\""
 end tell`, macroName)
 
 	case appPowerPoint:
-		// PowerPoint's AppleScript model is limited; use Application.Run via VB
 		script = fmt.Sprintf(`tell application "Microsoft PowerPoint"
-	-- PowerPoint requires referencing the presentation
 	set pptPath to POSIX file "%s"
 	do Visual Basic "Application.Run \"%s\""
 end tell`, absPath, macroName)
